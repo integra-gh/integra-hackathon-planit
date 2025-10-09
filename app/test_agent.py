@@ -23,8 +23,6 @@ bedrock_model = BedrockModel(
     boto_session=session
 )
 
-
-
 def map_generator(prompt: str):
 
     system_prompt = """
@@ -100,6 +98,6 @@ def map_generator(prompt: str):
 
     return json.dumps(final_response, indent=4)
 
-res = map_generator("Design an eco-friendly suburban district 3 km wide near Liwa, Abudhabi — with villa clusters, two schools, three parks, and a water treatment plant, avoiding steep terrain and roads.")
+res = map_generator("Design an eco-friendly suburban district 3 km wide near Al Qua'a, Abu dhabi — with villa clusters, two schools, three parks, and a water treatment plant, avoiding steep terrain and roads.")
 
 print(res)
