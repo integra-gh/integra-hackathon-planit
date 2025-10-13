@@ -210,3 +210,4 @@ cache/
 *.html
 repl_state/
 *.png
+errors/

@@ -1,15 +1,10 @@
-from strands import Agent, tool
-from strands_tools import python_repl
-from strands.models import BedrockModel
+from strands import Agent
 import boto3
-from pydantic import BaseModel, Field
-from typing import Optional, List
-import os
-import glob
-import json
-from test_agent import map_generator
-from test_agent2 import interpret_map_output
-from test_agent3 import final_map_output
+from bedrock_agentcore.memory import MemoryClient
+from strands_tools.agent_core_memory import AgentCoreMemoryToolProvider
+from agents.base_map_gen import map_generator
+from agents.map_interpreter import interpret_map_output
+from agents.final_map_gen import final_map_output
 
 MAIN_SYSTEM_PROMPT = """
 You are an assistant that follows the exact flow based on the query given to the agents:
@@ -20,14 +15,18 @@ You are an assistant that follows the exact flow based on the query given to the
 Always follow this workflow through out from 1-3
 """
 
-orchestrator = Agent(
-    system_prompt=MAIN_SYSTEM_PROMPT,
-    callback_handler=None,
-    tools=[map_generator, interpret_map_output, final_map_output]
-)
+def urban_planning_agent(query: str):
 
-customer_query = "Design an eco-friendly suburban district 3 km wide near Liwa, Abu dhabi — with villa clusters, two schools, three parks, and a water treatment plant, avoiding steep terrain and roads."
+    orchestrator = Agent(
+        system_prompt=MAIN_SYSTEM_PROMPT,
+        callback_handler=None,
+        tools=[map_generator, interpret_map_output, final_map_output]
+    )
 
-response = orchestrator(customer_query)
+    # customer_query = "Design an eco-friendly suburban district 3 km wide near Liwa, Abu dhabi — with villa clusters, two schools, three parks, and a water treatment plant, avoiding steep terrain and roads."
 
-print(response)
+    response = orchestrator(query)
+    
+    return response
+
+# print(response)
