@@ -5,6 +5,21 @@ from strands_tools.agent_core_memory import AgentCoreMemoryToolProvider
 from agents.base_map_gen import map_generator
 from agents.map_interpreter import interpret_map_output
 from agents.final_map_gen import final_map_output
+import uuid
+import logging
+from ac_mem import (
+    MemoryHookProvider,
+    create_ac_memory,
+    view_stored_memory,
+)
+
+logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO)
+
+client = MemoryClient(region_name="us-east-1")
+memory_name = "UrbanPlannerAgentMemory"
+
+memory_id = create_ac_memory(memory_name=memory_name, client=client)
 
 MAIN_SYSTEM_PROMPT = """
 You are an assistant that follows the exact flow based on the query given to the agents:
@@ -17,12 +32,20 @@ Always follow this workflow through out from 1-3
 
 def urban_planning_agent(query: str):
 
+    actor_id = str(uuid.uuid4())
+    session_id = str(uuid.uuid4())
+
     orchestrator = Agent(
         system_prompt=MAIN_SYSTEM_PROMPT,
         callback_handler=None,
-        tools=[map_generator, interpret_map_output, final_map_output]
+        tools=[map_generator, interpret_map_output, final_map_output],
+        hooks=[MemoryHookProvider(client, memory_id)],
+        state={"actor_id": actor_id, "session_id": session_id}
     )
 
+    logger.info(view_stored_memory(client, memory_id, actor_id, session_id))
+    logger.info(f"Session ID - aws_pricing: {session_id}")
+    
     # customer_query = "Design an eco-friendly suburban district 3 km wide near Liwa, Abu dhabi — with villa clusters, two schools, three parks, and a water treatment plant, avoiding steep terrain and roads."
 
     response = orchestrator(query)
