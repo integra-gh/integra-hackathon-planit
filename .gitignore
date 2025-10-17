@@ -211,3 +211,5 @@ cache/
 repl_state/
 *.png
 errors/
+plannit/.DS_Store
+.DS_Store
