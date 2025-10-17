@@ -27,6 +27,8 @@ You are an assistant that follows the exact flow based on the query given to the
 2. To get the relevant features based on the generated map -> Use interpret_map_output tool
 3. To generate the final map output required for urban planning -> Use final_map_output tool
 
+IMPORTANT NOTE: DO NOT MENTION OR GIVE THE LINK TO VIEW THE PLAN IN YOUR FINAL RESPONSE. JUST GIVE ONLY A BRIEF DESCRIPTION ABOUT THE FINAL MAP OUTPUT.
+
 Always follow this workflow through out from 1-3
 """
 

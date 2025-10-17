@@ -3,12 +3,14 @@ import { ChatMessage } from "./ChatMessage";
 import { ChatInput } from "./ChatInput";
 import { TypingIndicator } from "./TypingIndicator";
 import { ScrollArea } from "./ui/scroll-area";
+import { fetchUrbanPlannerResponse } from "../api/urbanPlanner";
 
 export interface Message {
   id: string;
   text: string;
   isUser: boolean;
   timestamp: Date;
+  mapUrl?: string;
 }
 
 export interface Chat {
@@ -22,7 +24,9 @@ export interface Chat {
 interface ChatContainerProps {
   currentChat: Chat | null;
   onUpdateChat: (chat: Chat) => void;
+  onNewChat: () => void; // ✅ add this
 }
+
 
 // Mock AI responses for demonstration
 const mockResponses = [
@@ -36,7 +40,7 @@ const mockResponses = [
   "I see what you're looking for. Here's how I would tackle this...",
 ];
 
-export function ChatContainer({ currentChat, onUpdateChat }: ChatContainerProps) {
+export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatContainerProps) {
   const [isTyping, setIsTyping] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
@@ -54,54 +58,95 @@ export function ChatContainer({ currentChat, onUpdateChat }: ChatContainerProps)
   }, [currentChat?.messages, isTyping]);
 
   const handleSendMessage = async (messageText: string) => {
-    if (!currentChat) return;
-
-    // Add user message
+    if (!currentChat) {
+      onNewChat();
+      return;
+    }
+    
     const userMessage: Message = {
       id: Date.now().toString(),
       text: messageText,
       isUser: true,
       timestamp: new Date(),
     };
-    
-    const updatedMessages = [...currentChat.messages, userMessage];
-    
-    // Update chat title if this is the first user message after initial
-    let updatedTitle = currentChat.title;
-    if (currentChat.messages.length <= 1) {
-      updatedTitle = messageText.slice(0, 50) + (messageText.length > 50 ? "..." : "");
-    }
-    
+  
     const updatedChat: Chat = {
       ...currentChat,
-      title: updatedTitle,
-      messages: updatedMessages,
+      messages: [...currentChat.messages, userMessage],
       updatedAt: new Date(),
     };
-    
     onUpdateChat(updatedChat);
     setIsTyping(true);
-
-    // Simulate AI response delay
-    setTimeout(() => {
-      const randomResponse = mockResponses[Math.floor(Math.random() * mockResponses.length)];
-      const aiMessage: Message = {
+  
+    const loadingLogs = [
+      "🗺️ Generating base map of the selected region...",
+      "🌿 Analyzing topography and eco-zones...",
+      "🏗️ Designing suburban layout with infrastructure...",
+      "☀️ Integrating sustainability and climate adaptation...",
+      "✨ Finalizing urban district visualization...",
+    ];
+  
+    let logIndex = 0;
+    const logInterval = setInterval(() => {
+      if (logIndex < loadingLogs.length) {
+        const logMsg: Message = {
+          id: (Date.now() + logIndex).toString(),
+          text: loadingLogs[logIndex],
+          isUser: false,
+          timestamp: new Date(),
+        };
+        onUpdateChat({
+          ...updatedChat,
+          messages: [...updatedChat.messages, logMsg],
+        });
+        logIndex++;
+      }
+    }, 2000);
+  
+    try {
+      const response = await fetchUrbanPlannerResponse(messageText, currentChat.id);
+      clearInterval(logInterval);
+  
+      // Add assistant summary
+      const summaryMessage: Message = {
         id: (Date.now() + 1).toString(),
-        text: randomResponse,
+        text: response.final_text,
         isUser: false,
         timestamp: new Date(),
       };
-      
+  
+      // Add embedded interactive map
+      const mapMessage: Message = {
+        id: (Date.now() + 2).toString(),
+        text: "",
+        isUser: false,
+        timestamp: new Date(),
+        mapUrl: response.final_map_url,
+      };
+  
       const finalChat: Chat = {
         ...updatedChat,
-        messages: [...updatedMessages, aiMessage],
+        messages: [...updatedChat.messages, summaryMessage, mapMessage],
         updatedAt: new Date(),
       };
-      
+  
       onUpdateChat(finalChat);
+    } catch (error) {
+      clearInterval(logInterval);
+      const errorMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        text: "⚠️ Error generating urban plan. Please try again later.",
+        isUser: false,
+        timestamp: new Date(),
+      };
+      onUpdateChat({
+        ...updatedChat,
+        messages: [...updatedChat.messages, errorMessage],
+      });
+    } finally {
       setIsTyping(false);
-    }, 1000 + Math.random() * 2000);
-  };
+    }
+  };  
 
   if (!currentChat) {
     return (
@@ -121,14 +166,15 @@ export function ChatContainer({ currentChat, onUpdateChat }: ChatContainerProps)
       {/* Messages */}
       <ScrollArea ref={scrollAreaRef} className="flex-1">
         <div className="max-w-3xl mx-auto">
-          {currentChat.messages.map((message) => (
-            <ChatMessage
-              key={message.id}
-              message={message.text}
-              isUser={message.isUser}
-              timestamp={message.timestamp}
-            />
-          ))}
+        {currentChat.messages.map((message) => (
+          <ChatMessage
+            key={message.id}
+            message={message.text}
+            isUser={message.isUser}
+            timestamp={message.timestamp}
+            mapUrl={message.mapUrl} // ✅ pass it here
+          />
+        ))}
           {isTyping && <TypingIndicator />}
         </div>
       </ScrollArea>

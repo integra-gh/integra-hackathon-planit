@@ -214,3 +214,5 @@ plannit/.DS_Store
 
 node_modules/
 plannit/.DS_Store
+*.html
+*.png

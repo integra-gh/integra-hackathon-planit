@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { PlannitSidebar, ChatHistory } from "./PlannitSidebar";
-import { ChatContainer, Chat, Message } from "./ChatContainer";
-import { PlannitWelcome } from "./PlannitWelcome";
+import { ChatContainer, Chat } from "./ChatContainer";
 import { SidebarProvider, SidebarTrigger } from "./ui/sidebar";
-import { Button } from "./ui/button";
 import { Menu } from "lucide-react";
 
 export function Chat() {
@@ -131,14 +129,11 @@ export function Chat() {
             )}
           </div>
           
-          {currentChat && currentChat.messages.length > 0 ? (
-            <ChatContainer
-              currentChat={currentChat}
-              onUpdateChat={handleUpdateChat}
-            />
-          ) : (
-            <PlannitWelcome onSendMessage={handleWelcomeMessage} />
-          )}
+          <ChatContainer
+            currentChat={currentChat}
+            onUpdateChat={handleUpdateChat}
+            onNewChat={handleNewChat}
+          />
         </div>
       </div>
     </SidebarProvider>
