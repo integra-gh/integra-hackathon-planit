@@ -211,3 +211,5 @@ cache/
 repl_state/
 *.png
 errors/
+
+node_modules/
