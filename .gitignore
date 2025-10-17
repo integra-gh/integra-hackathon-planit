@@ -213,3 +213,5 @@ repl_state/
 errors/
 plannit/.DS_Store
 .DS_Store
+
+node_modules/
