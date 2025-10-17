@@ -207,11 +207,10 @@ marimo/_lsp/
 __marimo__/
 
 cache/
-*.html
 repl_state/
-*.png
 errors/
 plannit/.DS_Store
 .DS_Store
 
 node_modules/
+plannit/.DS_Store
