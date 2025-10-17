@@ -2,7 +2,7 @@
 
 :root {
   --font-size: 14px;
-  --background: #ffffff;
+  --background: #fffaf0;
   --foreground: oklch(0.145 0 0);
   --card: #ffffff;
   --card-foreground: oklch(0.145 0 0);
@@ -42,7 +42,7 @@
 }
 
 .dark {
-  --background: #1a1a1a;
+  --background: #fffaf0;
   --foreground: #e5e5e5;
   --card: #1a1a1a;
   --card-foreground: #e5e5e5;

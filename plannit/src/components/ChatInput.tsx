@@ -28,22 +28,24 @@ export function ChatInput({ onSendMessage, disabled }: ChatInputProps) {
 
   return (
     <form onSubmit={handleSubmit} className="relative">
-      <Textarea
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-        onKeyDown={handleKeyDown}
-        placeholder="Message Plannit..."
-        className="min-h-[60px] pr-12 bg-input border-border resize-none text-base"
-        disabled={disabled}
-      />
-      <Button 
-        type="submit" 
-        size="sm" 
-        disabled={!message.trim() || disabled}
-        className="absolute bottom-3 right-3 h-8 w-8 p-0"
-      >
-        <Send className="h-4 w-4" />
-      </Button>
+      <div className="relative border-4 border-green-600 rounded-full bg-white p-2">
+        <input
+          type="text"
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder="Let's start planning..."
+          className="w-full px-6 py-3 pr-16 bg-transparent border-none outline-none text-lg text-gray-600 placeholder:text-gray-400"
+          disabled={disabled}
+        />
+        <Button 
+          type="submit" 
+          disabled={!message.trim() || disabled}
+          className="absolute right-3 top-1/2 -translate-y-1/2 h-12 w-12 p-0 rounded-full bg-[#3d2817] hover:bg-[#2d1f11]"
+        >
+          <Send className="h-5 w-5 text-white" />
+        </Button>
+      </div>
     </form>
   );
 }
