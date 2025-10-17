@@ -30,10 +30,8 @@ You are an assistant that follows the exact flow based on the query given to the
 Always follow this workflow through out from 1-3
 """
 
-def urban_planning_agent(query: str):
-
-    actor_id = str(uuid.uuid4())
-    session_id = str(uuid.uuid4())
+def urban_planning_agent(query: str, session_id: str):
+    actor_id = "urban_planner_actor" 
 
     orchestrator = Agent(
         system_prompt=MAIN_SYSTEM_PROMPT,
