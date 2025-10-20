@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Globe, ArrowRight, User, Lock } from "lucide-react";
+import { plannitLogin } from "../api/urbanPlanner";
 
 // --- Custom UI Components (Styling simplified and updated) ---
 
@@ -69,14 +70,23 @@ interface PlannitWelcomeProps {
 }
 
 export function PlannitWelcome({ onLogin }: PlannitWelcomeProps) {
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Ensure you handle the function as 'async'
+const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email && password) {
-      // For demonstration, use the email as the username
-      onLogin(email.split('@')[0]);
+    if (username && password) {
+      try {
+        const auth = await plannitLogin(username, password);
+        console.log("Login successful! id token:", auth.id_token);
+        onLogin(username); 
+
+      } catch (error) {
+        // 4. Handle failed login attempts (e.g., show an error message to the user)
+        console.error("Login Error:", error);
+        alert("Login failed. Please check your username and password.");
+      }
     }
   };
 
@@ -118,14 +128,14 @@ export function PlannitWelcome({ onLogin }: PlannitWelcomeProps) {
           <br/><br/>
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="animate-slide-up-3">
-              <CustomLabel htmlFor="email">Email Address</CustomLabel>
+              <CustomLabel htmlFor="username">Username</CustomLabel>
               <CustomInput
-                id="email"
-                type="email"
-                placeholder="your.email@example.com"
+                id="username"
+                type="text"
+                placeholder="Enter your Username"
                 icon={<User className="h-5 w-5" />}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
                 required
               />
             </div>
