@@ -102,7 +102,7 @@ def urban_planning(prompt: str = Body(..., embed=True), session_id: Optional[str
                                 try:
                                     parsed = json.loads(tool_text)
                                     if "final_image" in parsed:
-                                        print("   ✅ [DEBUG] Extracted final_image URL successfully!")
+                                        print("[DEBUG] Extracted final_image URL successfully!")
                                         return parsed["final_image"]
                                 except json.JSONDecodeError:
                                     print("   ⚠️ [DEBUG] Failed to parse tool_result_text as JSON.")

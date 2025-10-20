@@ -14,13 +14,16 @@ class CodeGen(BaseModel):
     code: str
 
 session = boto3.Session(
-    region_name='us-east-1',
-    profile_name='dev-cloud' 
+    region_name='me-central-1'
+)
+
+session_bedrock = boto3.Session(
+    region_name='us-east-1'
 )
 
 bedrock_model = BedrockModel(
     model_id="us.anthropic.claude-sonnet-4-20250514-v1:0",
-    boto_session=session
+    boto_session=session_bedrock
 )
 
 class MapContext(BaseModel):

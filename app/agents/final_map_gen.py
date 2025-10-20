@@ -7,63 +7,25 @@ from typing import Optional, List
 import os
 import glob
 import json
+from dotenv import load_dotenv
+load_dotenv()
 
 os.environ["BYPASS_TOOL_CONSENT"] = "true"
 
 session = boto3.Session(
-    region_name='us-east-1',
-    profile_name='dev-cloud' 
+    region_name='me-central-1'
+)
+
+session_bedrock = boto3.Session(
+    region_name='us-east-1'
 )
 
 bedrock_model = BedrockModel(
     model_id="us.anthropic.claude-sonnet-4-20250514-v1:0",
-    boto_session=session
+    boto_session=session_bedrock
 )
 
-# output_1 = {
-#     "generated_code": "import matplotlib\nmatplotlib.use('Agg')\n\nimport matplotlib.pyplot as plt\nimport osmnx as ox\nimport contextily as ctx\nfrom geopy.geocoders import Nominatim\nimport geopandas as gpd\nfrom shapely.geometry import Point\nimport numpy as np\n\n# Geocode the location\ngeolocator = Nominatim(user_agent=\"map_generator\")\nlocation = geolocator.geocode(\"Al Kharmaa, Sharjah, UAE\")\n\nif location is None:\n    # Try alternative spellings\n    location = geolocator.geocode(\"Al Kharma, Sharjah, UAE\")\n    if location is None:\n        location = geolocator.geocode(\"Sharjah, UAE\")\n\nlat, lon = location.latitude, location.longitude\nprint(f\"Location found: {location.address}\")\nprint(f\"Coordinates: {lat}, {lon}\")\n\n# Set radius in meters (3 km = 3000 m)\nradius = 3000\n\n# Create a figure with high resolution\nfig, ax = plt.subplots(1, 1, figsize=(16, 16), dpi=300)\n\ntry:\n    # Get road network\n    G = ox.graph_from_point((lat, lon), dist=radius, network_type='all')\n    \n    # Convert to GeoDataFrame for plotting\n    edges = ox.graph_to_gdfs(G, nodes=False, edges=True)\n    \n    # Plot the road network\n    edges.plot(ax=ax, linewidth=0.5, color='gray', alpha=0.7)\n    \nexcept Exception as e:\n    print(f\"Could not retrieve road network: {e}\")\n\ntry:\n    # Get various map features\n    tags = {\n        'landuse': True,\n        'natural': True,\n        'waterway': True,\n        'water': True,\n        'building': True,\n        'amenity': True\n    }\n    \n    # Get features from the area\n    features = ox.features_from_point((lat, lon), tags, dist=radius)\n    \n    # Plot different feature types with different colors\n    if not features.empty:\n        # Water features\n        water_features = features[features['natural'].isin(['water']) | \n                                features['waterway'].notna() |\n                                features.get('water', pd.Series(dtype=object)).notna()]\n        if not water_features.empty:\n            water_features.plot(ax=ax, color='lightblue', alpha=0.6, edgecolor='blue', linewidth=0.3)\n        \n        # Green spaces and parks\n        green_features = features[features['landuse'].isin(['forest', 'grass', 'meadow', 'recreation_ground']) |\n                                features['natural'].isin(['grassland', 'scrub', 'wood']) |\n                                features['amenity'].isin(['park'])]\n        if not green_features.empty:\n            green_features.plot(ax=ax, color='lightgreen', alpha=0.6, edgecolor='darkgreen', linewidth=0.3)\n        \n        # Built-up areas\n        built_features = features[features['landuse'].isin(['residential', 'commercial', 'industrial', 'retail']) |\n                                features['building'].notna()]\n        if not built_features.empty:\n            built_features.plot(ax=ax, color='lightcoral', alpha=0.4, edgecolor='red', linewidth=0.2)\n            \nexcept Exception as e:\n    print(f\"Could not retrieve map features: {e}\")\n\n# Create a circle to show the area boundary\ncircle = Point(lon, lat).buffer(radius / 111320)  # Approximate conversion to degrees\ncircle_gdf = gpd.GeoDataFrame([1], geometry=[circle], crs='EPSG:4326')\ncircle_gdf.boundary.plot(ax=ax, color='red', linewidth=2, linestyle='--', alpha=0.8)\n\n# Set the extent of the map\nmargin = radius / 111320 * 1.1  # Add 10% margin\nax.set_xlim(lon - margin, lon + margin)\nax.set_ylim(lat - margin, lat + margin)\n\n# Add basemap using contextily\ntry:\n    # Convert to Web Mercator for contextily\n    circle_gdf_mercator = circle_gdf.to_crs(epsg=3857)\n    \n    # Get bounds in Web Mercator\n    minx, miny, maxx, maxy = circle_gdf_mercator.total_bounds\n    \n    # Add satellite imagery basemap\n    ctx.add_basemap(ax, crs='EPSG:4326', source=ctx.providers.Esri.WorldImagery, alpha=0.6)\n    \nexcept Exception as e:\n    print(f\"Could not add basemap: {e}\")\n    # Add a simple background color\n    ax.set_facecolor('lightgray')\n\n# Customize the plot\nax.set_title(f'Base Map: Al Kharmaa, Sharjah, UAE\\n3km Radius Area for Eco-Friendly Suburban District', \n             fontsize=16, fontweight='bold', pad=20)\nax.set_xlabel('Longitude', fontsize=12)\nax.set_ylabel('Latitude', fontsize=12)\n\n# Add grid\nax.grid(True, alpha=0.3)\n\n# Add scale indicator\nscale_length_deg = 1000 / 111320  # 1km in degrees\nax.plot([lon - margin + 0.01, lon - margin + 0.01 + scale_length_deg], \n        [lat - margin + 0.01, lat - margin + 0.01], \n        'k-', linewidth=3)\nax.text(lon - margin + 0.01 + scale_length_deg/2, lat - margin + 0.015, \n        '1 km', ha='center', fontsize=10, fontweight='bold')\n\n# Add north arrow\nax.annotate('N', xy=(lon + margin - 0.02, lat + margin - 0.02), \n            xytext=(lon + margin - 0.02, lat + margin - 0.05),\n            arrowprops=dict(arrowstyle='->', lw=2, color='black'),\n            fontsize=14, fontweight='bold', ha='center')\n\n# Remove axes ticks for cleaner look\nax.tick_params(axis='both', which='major', labelsize=10)\n\nplt.tight_layout()\n\n# Save the map as PNG\nplt.savefig('al_kharmaa_base_map_3km.png', dpi=300, bbox_inches='tight', \n            facecolor='white', edgecolor='none')\nprint(\"Base map saved as 'al_kharmaa_base_map_3km.png'\")\n\nplt.show()",
-#     "map_image_path": "https://hackathon-planit.s3.amazonaws.com/initial_maps/al_kharmaa_base_map_3km.png?AWSAccessKeyId=ASIA2K4GQ63S356EHTHQ&Signature=ZKTOSQ7UqQF3Ake4wcQ57%2FHtJNw%3D&x-amz-security-token=FwoGZXIvYXdzEEwaDI41bcq7%2F6apTvQqCCK%2FAUHE9Neyjb57m%2BRD3BJL4MRRFvl5qwXWW3uxxD%2F1h4Vr4xk2rhvbcH9X5oGOMtSWajMmEQ%2BI28xxVvOsDxi4FRq%2FiW5aWLJk518ZKIzbAZF4jbpfPFms3l6TdtLvWYoyX%2BzHzzobGxUzpfgnS%2FXTj1i1DXHvVfeikK7rHeNw%2FIronMOAQW1murWvhsu9s6f4Nkkq%2Fy97%2F1xJgHL06FGmySpff2pceNvBsKOlP8H4nB2q9YYbnzZD%2BIYQWVwV3b3kKNSrnscGMi0UGGc5oEbFZvpE2UKK28eRwEvX6JhDPLSwHdpN6mSEHhZlW3Ia8hOtU1qKiCo%3D&Expires=1760094155"
-# }
-
-# output_2 = {
-#     "location": "Al Qua'a, Abu Dhabi",
-#     "radius_km": 3,
-#     "existing_layers": [
-#         "roads",
-#         "buildings",
-#         "water_features",
-#         "landuse_zones",
-#         "residential_areas",
-#         "commercial_areas",
-#         "industrial_areas",
-#         "green_spaces"
-#     ],
-#     "required_layers": [
-#         "villa_clusters",
-#         "schools",
-#         "parks",
-#         "water_treatment_plant",
-#         "eco_friendly_infrastructure",
-#         "pedestrian_pathways",
-#         "cycling_lanes",
-#         "community_facilities"
-#     ],
-#     "constraints": {
-#         "avoid_steep_terrain": 'true',
-#         "use_existing_roads": 'true',
-#         "add_roads": 'true',
-#         "eco_friendly_design": 'true',
-#         "suburban_density": 'true',
-#         "water_management": 'true'
-#     }
-# }
-
-# final_output = {
-#     "map_context": output_2,
-#     "map_generation": output_1
-# }
-
-# final_output = json.dumps(final_output, indent=4)
+BUCKET_NAME = os.getenv("BUCKET_NAME")
 
 class UrbanPlan(BaseModel):
     code: str
@@ -151,7 +113,7 @@ def final_map_output(urban_planner_input: dict, map_output: dict):
         latest_html = None
 
     s3 = session.client('s3')
-    bucket_name = "hackathon-planit"
+    bucket_name = BUCKET_NAME
     object_key = f"final_maps/{latest_html}"
     s3.upload_file(latest_html, bucket_name, object_key)
 
