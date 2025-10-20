@@ -7,20 +7,27 @@ from typing import Optional, List
 import os
 import glob
 import json
+from dotenv import load_dotenv
+load_dotenv()
 
 os.environ["BYPASS_TOOL_CONSENT"] = "true"
+
+BUCKET_NAME = os.getenv("BUCKET_NAME")
 
 class CodeGen(BaseModel):
     code: str
 
 session = boto3.Session(
-    region_name='us-east-1',
-    profile_name='dev-cloud' 
+    region_name='me-central-1'
+)
+
+session_bedrock = boto3.Session(
+    region_name='us-east-1'
 )
 
 bedrock_model = BedrockModel(
     model_id="us.anthropic.claude-sonnet-4-20250514-v1:0",
-    boto_session=session
+    boto_session=session_bedrock
 )
 
 @tool
@@ -72,7 +79,7 @@ def map_generator(prompt: str) -> dict:
         response = map_gen_agent.structured_output(output_model=CodeGen, prompt=prompt)
 
         generated_code = response.code
-        print("Claude generated the following code:\n")
+        print("Generated the following code:\n")
         print(generated_code)
 
         result = map_gen_agent.tool.python_repl(code=generated_code, interactive=False)
@@ -90,7 +97,7 @@ def map_generator(prompt: str) -> dict:
             latest_png = None
 
         s3 = session.client('s3')
-        bucket_name = "hackathon-planit"
+        bucket_name = BUCKET_NAME
         object_key = f"initial_maps/{latest_png}"
         s3.upload_file(latest_png, bucket_name, object_key)
 
@@ -100,7 +107,7 @@ def map_generator(prompt: str) -> dict:
             ExpiresIn=86400  
         )
 
-        print("🔗 Generated presigned URL:", image_s3_url)
+        print("Generated presigned URL:", image_s3_url)
 
         final_response = {
             "user_prompt": prompt,
