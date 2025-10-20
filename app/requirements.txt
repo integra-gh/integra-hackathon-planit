@@ -1,0 +1,9 @@
+strands-agents
+strands-agents-tools
+strands-agents-builder
+fastapi
+uvicorn[standard]
+aioboto3
+boto3
+bedrock_agentcore
+requests

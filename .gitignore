@@ -216,3 +216,6 @@ node_modules/
 plannit/.DS_Store
 *.html
 *.png
+
+*.env
+.env*
