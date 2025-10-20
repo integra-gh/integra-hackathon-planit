@@ -4,7 +4,7 @@ from bedrock_agentcore.memory import MemoryClient
 from strands import Agent
 from strands.models import BedrockModel
 
-from ac_mem import (
+from utils.ac_mem import (
     MemoryHookProvider,
     create_ac_memory,
     view_stored_memory,

@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from fastapi import HTTPException
 from fastapi.security import OAuth2PasswordBearer
 
-from jwt_setup import calculate_secret_hash
+from utils.jwt_setup import calculate_secret_hash
 from models import User
 
 load_dotenv()
