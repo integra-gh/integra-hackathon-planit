@@ -4,12 +4,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import HTMLResponse
 
+from cognito_routers import router as cognito_router
 from router import router as urban_planning_router
 
 load_dotenv()
 
 app = FastAPI()
 
+app.include_router(cognito_router, prefix="/auth", tags=["Cognito Authentication"])
 app.include_router(urban_planning_router, tags=["Urban Planner"])
 
 app.add_middleware(
