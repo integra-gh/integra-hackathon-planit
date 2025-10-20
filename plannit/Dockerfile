@@ -1,21 +1,20 @@
 FROM node:22.14.0-alpine
 
-# ENV NODE_ENV=production
-
-WORKDIR /opt/
-
-COPY ./package.json ./package-lock.json ./
-
-ENV PATH /opt/node_modules/.bin:$PATH
-
-RUN  npm install
-
 WORKDIR /opt/app
 
+RUN apk add --no-cache \
+    xdg-utils \
+    build-base \
+    curl
+# Copy dependencies and install
+COPY package*.json ./
+RUN npm install
+
+# Copy source files
 COPY . .
 
-# RUN npm run build
-
+# Expose port 3000 for ECS
 EXPOSE 3000
 
-CMD rm -rf .next && npm run dev
+# Disable open + bind to all interfaces
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

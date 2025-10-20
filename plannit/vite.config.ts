@@ -55,6 +55,10 @@
     },
     server: {
       port: 3000,
-      open: true,
+      open: true,          
+      host: '0.0.0.0',      
+      allowedHosts: [
+        'urban-planner-frontend-alb-797654684.me-central-1.elb.amazonaws.com'
+      ],
     },
   });
