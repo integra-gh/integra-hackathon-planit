@@ -1,72 +1,153 @@
-import { Button } from "./ui/button";
-import { useState } from "react";
-import { 
-  Send,
-  Globe
-} from "lucide-react";
+import React, { useState } from "react";
+import { Globe, ArrowRight, User, Lock } from "lucide-react";
 
-interface PlannitWelcomeProps {
-  onSendMessage: (message: string) => void;
-  userName?: string;
+// --- Custom UI Components (Styling simplified and updated) ---
+
+interface CustomLabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {
+  children: React.ReactNode;
 }
 
-export function PlannitWelcome({ onSendMessage, userName = "Esmondrio" }: PlannitWelcomeProps) {
-  const [inputValue, setInputValue] = useState("");
+const CustomLabel: React.FC<CustomLabelProps> = ({ children, className, ...props }) => {
+  return (
+    <label
+      className={`text-sm font-medium text-gray-700 block mb-1 ${className || ''}`}
+      {...props}
+    >
+      {children}
+    </label>
+  );
+};
+
+interface CustomInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  icon: React.ReactNode;
+}
+
+const CustomInput: React.FC<CustomInputProps> = ({ icon, className, ...props }) => {
+  const [isFocused, setIsFocused] = useState(false);
+
+  return (
+    <div className="relative">
+      <input
+        onFocus={() => setIsFocused(true)}
+        onBlur={() => setIsFocused(false)}
+        className={`w-full h-12 pl-12 pr-4 border rounded-lg bg-white transition-all duration-200 text-gray-800
+          focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500
+          ${isFocused ? 'border-blue-500 shadow-md-light' : 'border-gray-300 hover:border-gray-400'}
+          ${className || ''}`
+        }
+        {...props}
+      />
+    </div>
+  );
+};
+
+interface CustomButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  children: React.ReactNode;
+}
+
+const CustomButton: React.FC<CustomButtonProps> = ({ children, className, ...props }) => {
+  return (
+    <button
+      className={`w-full flex items-center justify-center h-12 px-4 py-2 text-base font-semibold rounded-lg shadow-md
+        bg-blue-500 text-white
+        hover:bg-blue-600 active:bg-blue-700
+        transition-colors duration-200 ease-in-out
+        disabled:bg-gray-400 disabled:shadow-none
+        ${className || ''}`
+      }
+      {...props}
+    >
+      {children}
+    </button>
+  );
+};
+
+// --- Main Component ---
+
+interface PlannitWelcomeProps {
+  onLogin: (username: string) => void;
+}
+
+export function PlannitWelcome({ onLogin }: PlannitWelcomeProps) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (inputValue.trim()) {
-      onSendMessage(inputValue.trim());
-      setInputValue("");
-    }
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      handleSubmit(e);
+    if (email && password) {
+      // For demonstration, use the email as the username
+      onLogin(email.split('@')[0]);
     }
   };
 
   return (
-    <div className="flex flex-col h-full">
-      {/* Trial notification */}
-      <div className="flex justify-center p-4">
-        <div className="text-sm text-muted-foreground">
-          Your plan ends in 0 days. <span className="text-blue-400 hover:underline cursor-pointer">Resubscribe</span>
+    <div className="flex h-svh min-h-svh antialiased">
+      {/* Welcome Panel (Left Side - Desktop Only) */}
+      <div className="hidden md:flex md:w-1/2 lg:w-3/5 xl:w-2/3 bg-blue-500 p-12 relative items-center justify-center overflow-hidden">
+        
+        {/* Abstract Background Cityscape/Map Graphic */}
+        <div className="absolute inset-0 bg-pattern-city opacity-20"></div>
+
+        <div className="relative z-10 text-white max-w-lg animate-fade-in">
+          <div className="flex items-center space-x-4 mb-6">
+            <Globe className="h-12 w-12 text-white/90" />
+            <h1 className="text-5xl font-extrabold text-white">
+                Plannit
+            </h1>
+          </div>
+          <h1 className="text-4xl lg:text-5xl font-extrabold mb-4 leading-tight">
+            Plan Better, Build Smarter.
+          </h1>
+          <p className="text-xl font-light text-white/90">
+            Plannit is your AI-powered partner for urban planning and development analysis. Sign in to start building a brighter future.
+          </p>
         </div>
       </div>
 
-      {/* Main content */}
-      <div className="flex-1 flex flex-col items-center justify-center px-8 max-w-3xl mx-auto w-full">
-        {/* Welcome message */}
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <h1 className="text-6xl text-[#3d2817]">Planit</h1>
-            <Globe className="h-16 w-16 text-blue-500 animate-spin" style={{ animationDuration: '3s' }} />
+      {/* Login Form (Right Side) */}
+      <div className="flex-1 flex items-center justify-center p-8 sm:p-12 md:p-16 bg-gray-50 md:w-1/2 lg:w-2/5 xl:w-1/3">
+        <div className="w-full max-w-sm">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold text-gray-900 animate-slide-up-1">
+              Welcome
+            </h2>
+            <p className="text-gray-500 mt-2 animate-slide-up-2">
+              Sign in to continue to Plannit
+            </p>
           </div>
-          <p className="text-3xl text-[#3d2817] mt-4">The GenAI Urban Planner</p>
-        </div>
-
-        {/* Input area */}
-        <div className="w-full max-w-2xl">
-          <form onSubmit={handleSubmit} className="relative mb-6">
-            <div className="relative border-4 border-green-600 rounded-full bg-white p-2">
-              <input
-                type="text"
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                onKeyDown={handleKeyDown}
-                placeholder="Let's start planning..."
-                className="w-full px-6 py-3 pr-16 bg-transparent border-none outline-none text-lg text-gray-600 placeholder:text-gray-400"
+          <br/><br/>
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="animate-slide-up-3">
+              <CustomLabel htmlFor="email">Email Address</CustomLabel>
+              <CustomInput
+                id="email"
+                type="email"
+                placeholder="your.email@example.com"
+                icon={<User className="h-5 w-5" />}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
               />
-              <Button
-                type="submit"
-                className="absolute right-3 top-1/2 -translate-y-1/2 h-12 w-12 p-0 rounded-full bg-[#3d2817] hover:bg-[#2d1f11]"
-                disabled={!inputValue.trim()}
-              >
-                <Send className="h-5 w-5 text-white" />
-              </Button>
+            </div>
+
+            <div className="animate-slide-up-4">
+              <CustomLabel htmlFor="password">Password</CustomLabel>
+              <CustomInput
+                id="password"
+                type="password"
+                placeholder="••••••••"
+                icon={<Lock className="h-5 w-5" />}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </div>
+            <br/>
+            <div className="animate-slide-up-4">
+              <CustomButton type="submit">
+                Sign In
+                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </CustomButton>
             </div>
           </form>
         </div>

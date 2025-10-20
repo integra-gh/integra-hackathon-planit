@@ -2268,7 +2268,7 @@
 
 .dark {
   --background: #fffaf0;
-  --foreground: #e5e5e5;
+  --foreground: #0A3C30;
   --card: #1a1a1a;
   --card-foreground: #e5e5e5;
   --popover: #1a1a1a;
@@ -2277,7 +2277,7 @@
   --primary-foreground: #1a1a1a;
   --secondary: #2a2a2a;
   --secondary-foreground: #e5e5e5;
-  --muted: #2a2a2a;
+  --muted: #e5e5e5;
   --muted-foreground: #a1a1a1;
   --accent: #2a2a2a;
   --accent-foreground: #e5e5e5;
@@ -2294,7 +2294,7 @@
   --chart-3: oklch(.769 .188 70.08);
   --chart-4: oklch(.627 .265 303.9);
   --chart-5: oklch(.645 .246 16.439);
-  --sidebar: #171717;
+  --sidebar: #070738;
   --sidebar-foreground: #e5e5e5;
   --sidebar-primary: #e5e5e5;
   --sidebar-primary-foreground: #171717;
