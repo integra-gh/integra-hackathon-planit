@@ -39,7 +39,8 @@ bedrock_model = BedrockModel(
     model_id="global.anthropic.claude-sonnet-4-20250514-v1:0",
     guardrail_id="7wqcehj05f82",  # Your Bedrock guardrail ID
     guardrail_version="1",  # Guardrail version
-    guardrail_trace="enabled",  # Enable trace info for debugging
+    guardrail_trace="enabled",
+    region_name="us-east-1"  # Enable trace info for debugging
 )
 
 
