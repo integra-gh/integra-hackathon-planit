@@ -2,6 +2,7 @@ import logging
 
 from bedrock_agentcore.memory import MemoryClient
 from strands import Agent
+from strands.models import BedrockModel
 
 from ac_mem import (
     MemoryHookProvider,
@@ -33,6 +34,14 @@ DO NOT RESPOND TO QUERIES WHICH ARE NOT EITHER GREETINGS OR RELATED TO URBAN PLA
 Always follow this workflow through out from 1-3
 """
 
+# Create a Bedrock model with guardrail configuration
+bedrock_model = BedrockModel(
+    model_id="global.anthropic.claude-sonnet-4-20250514-v1:0",
+    guardrail_id="7wqcehj05f82",  # Your Bedrock guardrail ID
+    guardrail_version="1",  # Guardrail version
+    guardrail_trace="enabled",  # Enable trace info for debugging
+)
+
 
 def urban_planning_agent(query: str, session_id: str):
     actor_id = "urban_planner_actor"
@@ -43,9 +52,7 @@ def urban_planning_agent(query: str, session_id: str):
         tools=[map_generator, interpret_map_output, final_map_output],
         hooks=[MemoryHookProvider(client, memory_id)],
         state={"actor_id": actor_id, "session_id": session_id},
-        guardrail_id="your-guardrail-id",  # Your Bedrock guardrail ID
-        guardrail_version="1",  # Guardrail version
-        guardrail_trace="enabled",  # Enable trace info for debugging
+        model=bedrock_model,
     )
 
     logger.info(view_stored_memory(client, memory_id, actor_id, session_id))
@@ -58,10 +65,8 @@ def urban_planning_agent(query: str, session_id: str):
     # Handle potential guardrail interventions
     if response.stop_reason == "guardrail_intervened":
         print("Content was blocked by guardrails, conversation context overwritten!")
-        return {"Content was blocked by guardrails, conversation context overwritten!"}
 
     return response
 
 
 # print(response)
-
