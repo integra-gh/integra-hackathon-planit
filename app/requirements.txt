@@ -7,3 +7,14 @@ aioboto3
 boto3
 bedrock_agentcore
 requests
+matplotlib
+folium
+geopy
+contextily
+shapely
+numpy
+pandas
+geopandas
+osmnx
+rasterio
+networkx

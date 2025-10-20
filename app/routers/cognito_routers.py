@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from fastapi import APIRouter, Depends
 from fastapi.security import OAuth2PasswordBearer
 
-from app.functions.cognito_fun import logout, sign_in
+from functions.cognito_fun import logout, sign_in
 from models import User
 
 load_dotenv()
