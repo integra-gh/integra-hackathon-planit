@@ -14,12 +14,12 @@ app.include_router(urban_planning_router, tags=["Urban Planner"])
 
 app.add_middleware(
     TrustedHostMiddleware,
-    allowed_hosts=["*"],  # Replace "*" with specific domains for production
+    allowed_hosts=["*"],  
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # or ["*"] to allow all
+    allow_origins=["*"], 
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -51,5 +51,3 @@ def urban_planning_agent(query: str, session_id: str):
     response = orchestrator(query)
     
     return response
-
-# print(response)

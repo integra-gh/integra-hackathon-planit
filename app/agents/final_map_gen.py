@@ -161,7 +161,7 @@ def final_map_output(urban_planner_input: dict, map_output: dict):
         ExpiresIn=86400  
     )
 
-    print("🔗 Generated presigned URL:", image_s3_url)
+    print("Generated presigned URL:", image_s3_url)
 
     final_response = {
         "final_image": image_s3_url

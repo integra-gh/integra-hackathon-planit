@@ -72,7 +72,7 @@ def map_generator(prompt: str) -> dict:
         response = map_gen_agent.structured_output(output_model=CodeGen, prompt=prompt)
 
         generated_code = response.code
-        print("Claude generated the following code:\n")
+        print("Generated the following code:\n")
         print(generated_code)
 
         result = map_gen_agent.tool.python_repl(code=generated_code, interactive=False)
@@ -100,7 +100,7 @@ def map_generator(prompt: str) -> dict:
             ExpiresIn=86400  
         )
 
-        print("🔗 Generated presigned URL:", image_s3_url)
+        print("Generated presigned URL:", image_s3_url)
 
         final_response = {
             "user_prompt": prompt,
