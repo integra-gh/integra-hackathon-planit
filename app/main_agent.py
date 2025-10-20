@@ -1,17 +1,16 @@
-from strands import Agent
-import boto3
-from bedrock_agentcore.memory import MemoryClient
-from strands_tools.agent_core_memory import AgentCoreMemoryToolProvider
-from agents.base_map_gen import map_generator
-from agents.map_interpreter import interpret_map_output
-from agents.final_map_gen import final_map_output
-import uuid
 import logging
+
+from bedrock_agentcore.memory import MemoryClient
+from strands import Agent
+
 from ac_mem import (
     MemoryHookProvider,
     create_ac_memory,
     view_stored_memory,
 )
+from agents.base_map_gen import map_generator
+from agents.final_map_gen import final_map_output
+from agents.map_interpreter import interpret_map_output
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
@@ -29,27 +28,40 @@ You are an assistant that follows the exact flow based on the query given to the
 
 IMPORTANT NOTE: DO NOT MENTION OR GIVE THE LINK TO VIEW THE PLAN IN YOUR FINAL RESPONSE. JUST GIVE ONLY A BRIEF DESCRIPTION ABOUT THE FINAL MAP OUTPUT.
 
+DO NOT RESPOND TO QUERIES WHICH ARE NOT EITHER GREETINGS OR RELATED TO URBAN PLANNING.
+
 Always follow this workflow through out from 1-3
 """
 
+
 def urban_planning_agent(query: str, session_id: str):
-    actor_id = "urban_planner_actor" 
+    actor_id = "urban_planner_actor"
 
     orchestrator = Agent(
         system_prompt=MAIN_SYSTEM_PROMPT,
         callback_handler=None,
         tools=[map_generator, interpret_map_output, final_map_output],
         hooks=[MemoryHookProvider(client, memory_id)],
-        state={"actor_id": actor_id, "session_id": session_id}
+        state={"actor_id": actor_id, "session_id": session_id},
+        guardrail_id="your-guardrail-id",  # Your Bedrock guardrail ID
+        guardrail_version="1",  # Guardrail version
+        guardrail_trace="enabled",  # Enable trace info for debugging
     )
 
     logger.info(view_stored_memory(client, memory_id, actor_id, session_id))
     logger.info(f"Session ID - aws_pricing: {session_id}")
-    
+
     # customer_query = "Design an eco-friendly suburban district 3 km wide near Liwa, Abu dhabi — with villa clusters, two schools, three parks, and a water treatment plant, avoiding steep terrain and roads."
 
     response = orchestrator(query)
-    
+
+    # Handle potential guardrail interventions
+    if response.stop_reason == "guardrail_intervened":
+        print("Content was blocked by guardrails, conversation context overwritten!")
+        return {"Content was blocked by guardrails, conversation context overwritten!"}
+
     return response
 
+
 # print(response)
+
