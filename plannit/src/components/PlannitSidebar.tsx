@@ -38,12 +38,11 @@ export function PlannitSidebar({
 }: PlannitSidebarProps) {
   // Mock data for starred and recent items to match the image
   const starredItems = [
-    "Lawsuit AI Product Documentation",
-    "Lavin AI Documentation Strategy"
+
   ];
 
   const recentItems = [
-    "Melplatlib System Architecture D...",
+    "Dummy Data....",
   ];
 
   const formatTime = (date: Date) => {
@@ -103,24 +102,6 @@ export function PlannitSidebar({
                 <Sparkles className="h-4 w-4 mr-2" />
                 Artifacts
               </Button>
-            </div>
-
-            {/* Starred section */}
-            <div className="mb-4">
-              <div className="flex items-center gap-2 px-2 py-1 text-xs font-medium text-sidebar-foreground/70 uppercase tracking-wider">
-                <Star className="h-3 w-3" />
-                Starred
-              </div>
-              <div className="space-y-1 mt-2">
-                {starredItems.map((item, index) => (
-                  <button
-                    key={index}
-                    className="w-full text-left px-2 py-1.5 text-sm text-sidebar-foreground hover:bg-sidebar-accent rounded-md truncate"
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
             </div>
 
             {/* Recents section */}
