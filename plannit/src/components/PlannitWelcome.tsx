@@ -28,6 +28,9 @@ const CustomInput: React.FC<CustomInputProps> = ({ icon, className, ...props }) 
 
   return (
     <div className="relative">
+      <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-gray-400">
+        {icon}
+      </div>
       <input
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
