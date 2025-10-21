@@ -41,21 +41,36 @@ const mockResponses = [
 
 export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatContainerProps) {
   const [isTyping, setIsTyping] = useState(false);
-  const viewportRef = useRef<HTMLDivElement>(null);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
-    if (viewportRef.current) {
-      viewportRef.current.scrollTop = viewportRef.current.scrollHeight;
+    // Try to find the Radix viewport element
+    if (scrollAreaRef.current) {
+      const viewport = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]') as HTMLElement;
+      if (viewport) {
+        viewport.scrollTop = viewport.scrollHeight;
+      }
     }
+    // Fallback: scroll the messages end ref into view
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
   useEffect(() => {
-    // Small delay to ensure DOM is updated
+    // Automatically scroll to bottom whenever messages change
     const timer = setTimeout(() => {
       scrollToBottom();
     }, 100);
     return () => clearTimeout(timer);
-  }, [currentChat?.messages, isTyping]);
+  }, [currentChat?.messages]);
+
+  useEffect(() => {
+    // Also scroll when typing indicator appears/disappears
+    const timer = setTimeout(() => {
+      scrollToBottom();
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [isTyping]);
 
   const handleSendMessage = async (messageText: string) => {
     if (!currentChat) {
@@ -166,9 +181,9 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
     <div className="flex flex-col h-full bg-background overflow-hidden">
       {/* Messages - ScrollArea with proper height */}
       <div className="flex-1 overflow-hidden">
-        <ScrollArea className="h-full">
-          <div className="max-w-5xl mx-auto p-4">
-            <div ref={viewportRef}>
+        <ScrollArea ref={scrollAreaRef} className="h-full">
+          <div className="max-w-5xl mx-auto p-6">
+            <div>
               {currentChat.messages.map((message) => (
                 <ChatMessage
                   key={message.id}
@@ -179,6 +194,8 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
                 />
               ))}
               {isTyping && <TypingIndicator />}
+              {/* Invisible element at the end to scroll to */}
+              <div ref={messagesEndRef} />
             </div>
           </div>
         </ScrollArea>
