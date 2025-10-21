@@ -27,7 +27,6 @@ interface ChatContainerProps {
   onNewChat: () => void; // ✅ add this
 }
 
-
 // Mock AI responses for demonstration
 const mockResponses = [
   "I'd be happy to help you with that. Let me break this down for you...",
@@ -42,19 +41,20 @@ const mockResponses = [
 
 export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatContainerProps) {
   const [isTyping, setIsTyping] = useState(false);
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
-    if (scrollAreaRef.current) {
-      const scrollContainer = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]');
-      if (scrollContainer) {
-        scrollContainer.scrollTop = scrollContainer.scrollHeight;
-      }
+    if (viewportRef.current) {
+      viewportRef.current.scrollTop = viewportRef.current.scrollHeight;
     }
   };
 
   useEffect(() => {
-    scrollToBottom();
+    // Small delay to ensure DOM is updated
+    const timer = setTimeout(() => {
+      scrollToBottom();
+    }, 100);
+    return () => clearTimeout(timer);
   }, [currentChat?.messages, isTyping]);
 
   const handleSendMessage = async (messageText: string) => {
@@ -110,8 +110,8 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
       // Add assistant summary
       const summaryMessage: Message = {
         id: (Date.now() + 1).toString(),
-        text: response.final_text?response.final_text:"",
-        mapUrl: response.final_map_url?response.final_map_url:"",
+        text: response.final_text ? response.final_text : "",
+        mapUrl: response.final_map_url ? response.final_map_url : "",
         isUser: false,
         timestamp: new Date(),
       };
@@ -163,25 +163,28 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
   }
 
   return (
-    <div className="flex flex-col h-full bg-background">
-      {/* Messages */}
-      <ScrollArea ref={scrollAreaRef} className="flex-1">
-        <div className="max-w-5xl mx-auto">
-        {currentChat.messages.map((message) => (
-          <ChatMessage
-            key={message.id}
-            message={message.text}
-            isUser={message.isUser}
-            timestamp={message.timestamp}
-            mapUrl={message.mapUrl} // ✅ pass it here
-          />
-        ))}
-          {isTyping && <TypingIndicator />}
-        </div>
-      </ScrollArea>
+    <div className="flex flex-col h-full bg-background overflow-hidden">
+      {/* Messages - ScrollArea with proper height */}
+      <div className="flex-1 overflow-hidden">
+        <ScrollArea className="h-full">
+          <div className="max-w-5xl mx-auto p-4">
+            <div ref={viewportRef}>
+              {currentChat.messages.map((message) => (
+                <ChatMessage
+                  key={message.id}
+                  message={message.text}
+                  isUser={message.isUser}
+                  timestamp={message.timestamp}
+                  mapUrl={message.mapUrl}
+                />
+              ))}
+              {isTyping && <TypingIndicator />}
+            </div>
+          </div>
+        </ScrollArea>
+      </div>
 
-      {/* Input */}
-      <div className="flex-shrink-0 p-6 border-t border-border">
+      <div className="flex-shrink-0 p-4 border-t border-border bg-background">
         <div className="max-w-3xl mx-auto">
           <ChatInput onSendMessage={handleSendMessage} disabled={isTyping} />
         </div>
