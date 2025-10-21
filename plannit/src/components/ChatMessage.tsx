@@ -21,7 +21,7 @@ export function ChatMessage({ message, isUser, timestamp, mapUrl }: ChatMessageP
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-sm font-medium text-foreground">
-              {isUser ? "You" : "Plannit"}
+              {isUser ? "You" : "Planit"}
             </span>
             <span className="text-xs text-muted-foreground">
               {timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}

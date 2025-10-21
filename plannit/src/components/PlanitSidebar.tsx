@@ -21,7 +21,7 @@ export interface ChatHistory {
   messageCount: number;
 }
 
-interface PlannitSidebarProps {
+interface PlanitSidebarProps {
   chatHistory: ChatHistory[];
   currentChatId: string | null;
   onSelectChat: (chatId: string) => void;
@@ -29,13 +29,13 @@ interface PlannitSidebarProps {
   onDeleteChat: (chatId: string) => void;
 }
 
-export function PlannitSidebar({ 
+export function PlanitSidebar({ 
   chatHistory, 
   currentChatId, 
   onSelectChat, 
   onNewChat, 
   onDeleteChat 
-}: PlannitSidebarProps) {
+}: PlanitSidebarProps) {
   // Mock data for starred and recent items to match the image
   const starredItems = [
 
@@ -59,11 +59,11 @@ export function PlannitSidebar({
   return (
     <Sidebar className="w-64 border-r border-sidebar-border">
       <SidebarHeader className="p-4 border-b border-sidebar-border">
-        <div className="flex items-center gap-2 mb-4">
+        <div className="flex items-center gap-1 mb-4">
           <div className="w-6 h-6 bg-green-600 rounded flex items-center justify-center">
             <span className="text-white text-xs font-medium">P</span>
           </div>
-          <h1 className="text-lg font-medium text-sidebar-foreground">Plannit</h1>
+          <h1 className="text-lg font-medium text-sidebar-foreground">LANIT</h1>
         </div>
         
         <Button 

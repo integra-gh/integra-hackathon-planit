@@ -23,7 +23,7 @@ export async function fetchUrbanPlannerResponse(prompt: string, sessionId?: stri
     };
   }
 
-  export async function plannitLogin(userName: string, password: string) {
+  export async function PlanitLogin(userName: string, password: string) {
     const url = `${API_BASE_URL}/auth/signin`;
     console.log("Logging in with URL:", url);
     const response = await fetch(url, {

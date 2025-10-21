@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Globe, ArrowRight, User, Lock } from "lucide-react";
-import { plannitLogin } from "../api/urbanPlanner";
+import { PlanitLogin } from "../api/urbanPlanner";
 
 // --- Custom UI Components (Styling simplified and updated) ---
 
@@ -68,11 +68,11 @@ const CustomButton: React.FC<CustomButtonProps> = ({ children, className, ...pro
 
 // --- Main Component ---
 
-interface PlannitWelcomeProps {
+interface PlanitWelcomeProps {
   onLogin: (username: string) => void;
 }
 
-export function PlannitWelcome({ onLogin }: PlannitWelcomeProps) {
+export function PlanitWelcome({ onLogin }: PlanitWelcomeProps) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
@@ -81,7 +81,7 @@ const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (username && password) {
       try {
-        const auth = await plannitLogin(username, password);
+        const auth = await PlanitLogin(username, password);
         console.log("Login successful! id token:", auth.id_token);
         onLogin(username); 
 
@@ -105,14 +105,14 @@ const handleSubmit = async (e: React.FormEvent) => {
           <div className="flex items-center space-x-4 mb-6">
             <Globe className="h-12 w-12 text-white/90" />
             <h1 className="text-5xl font-extrabold text-white">
-                Plannit
+                Planit
             </h1>
           </div>
           <h1 className="text-4xl lg:text-5xl font-extrabold mb-4 leading-tight">
             Plan Better, Build Smarter.
           </h1>
           <p className="text-xl font-light text-white/90">
-            Plannit is your AI-powered partner for urban planning and development analysis. Sign in to start building a brighter future.
+            Planit is your AI-powered partner for urban planning and development analysis. Sign in to start building a brighter future.
           </p>
         </div>
       </div>
@@ -125,7 +125,7 @@ const handleSubmit = async (e: React.FormEvent) => {
               Welcome
             </h2>
             <p className="text-gray-500 mt-2 animate-slide-up-2">
-              Sign in to continue to Plannit
+              Sign in to continue to Planit
             </p>
           </div>
           <br/><br/>

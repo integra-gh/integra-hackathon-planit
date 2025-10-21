@@ -152,7 +152,7 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
     return (
       <div className="flex flex-col items-center justify-center h-full text-center p-8">
         <div className="max-w-md">
-          <h2 className="text-xl mb-4 text-foreground">Welcome to Plannit</h2>
+          <h2 className="text-xl mb-4 text-foreground">Welcome to Planit</h2>
           <p className="text-muted-foreground mb-6">
             Start a new conversation from the sidebar to begin.
           </p>

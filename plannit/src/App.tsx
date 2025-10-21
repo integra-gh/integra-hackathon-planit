@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Chat } from "./components/Chat";
-import { PlannitWelcome } from "./components/PlannitWelcome";
+import { PlanitWelcome } from "./components/PlanitWelcome";
 
 export default function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -19,7 +19,7 @@ export default function App() {
   return (
     <div className="dark h-screen w-full">
       {!isLoggedIn ? (
-        <PlannitWelcome onLogin={handleLogin} />
+        <PlanitWelcome onLogin={handleLogin} />
       ) : (
         <Chat/>
       )}

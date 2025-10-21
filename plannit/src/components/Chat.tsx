@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PlannitSidebar, ChatHistory } from "./PlannitSidebar";
+import { PlanitSidebar, ChatHistory } from "./PlanitSidebar";
 import { ChatContainer, Chat } from "./ChatContainer";
 import { SidebarProvider, SidebarTrigger } from "./ui/sidebar";
 import { Menu } from "lucide-react";
@@ -87,7 +87,7 @@ export function Chat() {
     setTimeout(() => {
       const aiMessage: Message = {
         id: (Date.now() + 1).toString(),
-        text: "Hello! I'm Plannit, an AI assistant. I'd be happy to help you with that. Let me think about your request...",
+        text: "Hello! I'm Planit, an AI assistant. I'd be happy to help you with that. Let me think about your request...",
         isUser: false,
         timestamp: new Date(),
       };
@@ -107,7 +107,7 @@ export function Chat() {
   return (
     <SidebarProvider>
       <div className="flex h-screen w-full bg-background">
-        <PlannitSidebar
+        <PlanitSidebar
           chatHistory={generateChatHistory()}
           currentChatId={currentChatId}
           onSelectChat={handleSelectChat}
