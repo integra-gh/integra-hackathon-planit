@@ -98,7 +98,7 @@ const handleSubmit = async (e: React.FormEvent) => {
         {/* Abstract Background Cityscape/Map Graphic */}
         <div className="absolute inset-0 bg-pattern-city opacity-20"></div>
 
-        <div className="relative z-10 text-white max-w-lg animate-fade-in">
+        <div className="relative z-10 text-white max-w-lg animate-fade-in mx-12">
           <div className="flex items-center space-x-4 mb-6">
             <Globe className="h-12 w-12 text-white/90" />
             <h1 className="text-5xl font-extrabold text-white">
