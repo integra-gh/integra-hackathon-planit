@@ -679,6 +679,10 @@
     height: 100vh;
   }
 
+  .h-50vh {
+    height: 50vh;
+  }
+
   .h-svh {
     height: 100svh;
   }
