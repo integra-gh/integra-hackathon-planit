@@ -31,7 +31,7 @@ export function ChatMessage({ message, isUser, timestamp, mapUrl }: ChatMessageP
           </div>
 
           {mapUrl ? (
-            <div className="mt-4 mb-12 h-50vh">
+            <div className="mt-4 mb-12 h-65vh">
               <iframe
                 src={`${API_BASE_URL}/view-map?url=${encodeURIComponent(mapUrl)}`}
                 title="Urban Plan Map"
