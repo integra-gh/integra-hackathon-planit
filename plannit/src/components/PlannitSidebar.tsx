@@ -60,15 +60,15 @@ export function PlannitSidebar({
     <Sidebar className="w-64 border-r border-sidebar-border">
       <SidebarHeader className="p-4 border-b border-sidebar-border">
         <div className="flex items-center gap-2 mb-4">
-          <div className="w-6 h-6 bg-orange-500 rounded flex items-center justify-center">
-            <span className="text-white text-xs font-medium">C</span>
+          <div className="w-6 h-6 bg-green-600 rounded flex items-center justify-center">
+            <span className="text-white text-xs font-medium">P</span>
           </div>
           <h1 className="text-lg font-medium text-sidebar-foreground">Plannit</h1>
         </div>
         
         <Button 
           onClick={onNewChat} 
-          className="w-full justify-start bg-sidebar-accent hover:bg-sidebar-accent/80 text-sidebar-foreground border border-sidebar-border" 
+          className="w-full justify-start bg-sidebar-accent/10 hover:bg-sidebar-accent text-sidebar-foreground/ border border-sidebar-border" 
           size="sm"
         >
           <Plus className="h-4 w-4 mr-2" />
@@ -131,7 +131,7 @@ export function PlannitSidebar({
 
       <SidebarFooter className="p-4 border-t border-sidebar-border">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center">
+          <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
             <User className="h-4 w-4 text-white" />
           </div>
           <div className="flex-1 min-w-0">

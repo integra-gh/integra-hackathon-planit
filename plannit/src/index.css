@@ -1065,6 +1065,10 @@
     background-color: var(--color-orange-500);
   }
 
+  .bg-green-600 {
+    background-color: var(--color-green-600);
+  }
+
   .bg-primary {
     background-color: var(--primary);
   }
@@ -2323,7 +2327,7 @@
   --secondary-foreground: #e5e5e5;
   --muted: #e5e5e5;
   --muted-foreground: #a1a1a1;
-  --accent: #2a2a2a;
+  --accent: oklch(.696 .17 162.48);
   --accent-foreground: #e5e5e5;
   --destructive: #dc2626;
   --destructive-foreground: #fff;
@@ -2342,7 +2346,7 @@
   --sidebar-foreground: #e5e5e5;
   --sidebar-primary: #e5e5e5;
   --sidebar-primary-foreground: #171717;
-  --sidebar-accent: #2a2a2a;
+  --sidebar-accent: oklch(.627 .194 149.214);
   --sidebar-accent-foreground: #e5e5e5;
   --sidebar-border: #333;
   --sidebar-ring: #666;

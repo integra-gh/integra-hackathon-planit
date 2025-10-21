@@ -13,8 +13,8 @@ export function ChatMessage({ message, isUser, timestamp, mapUrl }: ChatMessageP
     <div className={`px-6 py-6 ${isUser ? "bg-background" : "bg-muted/30"}`}>
       <div className="flex gap-4 max-w-none">
         <Avatar className="h-8 w-8 flex-shrink-0">
-          <AvatarFallback className={isUser ? "bg-blue-500 text-white" : "bg-orange-500 text-white"}>
-            {isUser ? <User className="h-4 w-4" /> : "C"}
+          <AvatarFallback className={isUser ? "bg-blue-500 text-white" : "bg-green-600 text-white"}>
+            {isUser ? <User className="h-4 w-4" /> : "P"}
           </AvatarFallback>
         </Avatar>
         

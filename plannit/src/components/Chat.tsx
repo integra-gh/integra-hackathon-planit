@@ -118,7 +118,7 @@ export function Chat() {
         <div className="flex-1 flex flex-col">
           {/* Header with sidebar toggle */}
           <div className="flex-shrink-0 flex items-center gap-2 px-4 py-3 border-b border-border bg-background">
-            <SidebarTrigger className="h-8 w-8 p-0 hover:bg-accent text-[rgba(255,255,255,1)]">
+            <SidebarTrigger className="h-8 w-8 p-0 bg-accent text-[rgba(255,255,255,1)]">
               <Menu className="h-4 w-4" />
             </SidebarTrigger>
             
