@@ -21,7 +21,7 @@ export default function App() {
       {!isLoggedIn ? (
         <PlanitWelcome onLogin={handleLogin} />
       ) : (
-        <Chat/>
+        <Chat user={username}/>
       )}
     </div>
   );

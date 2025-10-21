@@ -4,7 +4,10 @@ import { ChatContainer, Chat } from "./ChatContainer";
 import { SidebarProvider, SidebarTrigger } from "./ui/sidebar";
 import { Menu } from "lucide-react";
 
-export function Chat() {
+interface ChatProps {
+  user: string;
+}
+export function Chat({user}:ChatProps) {
   const [chats, setChats] = useState<Chat[]>([]);
   const [currentChatId, setCurrentChatId] = useState<string | null>(null);
 
@@ -110,6 +113,7 @@ export function Chat() {
         <PlanitSidebar
           chatHistory={generateChatHistory()}
           currentChatId={currentChatId}
+          username={user}
           onSelectChat={handleSelectChat}
           onNewChat={handleNewChat}
           onDeleteChat={handleDeleteChat}

@@ -24,6 +24,7 @@ export interface ChatHistory {
 interface PlanitSidebarProps {
   chatHistory: ChatHistory[];
   currentChatId: string | null;
+  username: string;
   onSelectChat: (chatId: string) => void;
   onNewChat: () => void;
   onDeleteChat: (chatId: string) => void;
@@ -31,7 +32,8 @@ interface PlanitSidebarProps {
 
 export function PlanitSidebar({ 
   chatHistory, 
-  currentChatId, 
+  currentChatId,
+  username, 
   onSelectChat, 
   onNewChat, 
   onDeleteChat 
@@ -135,7 +137,7 @@ export function PlanitSidebar({
             <User className="h-4 w-4 text-white" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-sidebar-foreground">Esmondrio</p>
+            <p className="text-sm font-medium text-sidebar-foreground">{username}</p>
             <p className="text-xs text-sidebar-foreground/70">Pro plan</p>
           </div>
           <ChevronDown className="h-4 w-4 text-sidebar-foreground/70" />
