@@ -58,7 +58,8 @@
       open: true,          
       host: '0.0.0.0',      
       allowedHosts: [
-        'urban-planner-frontend-alb-1415454839.us-east-1.elb.amazonaws.com'
+        'urban-planner-frontend-alb-1415454839.us-east-1.elb.amazonaws.com',
+        'planit.integratech.ae'
       ],
     },
   });
