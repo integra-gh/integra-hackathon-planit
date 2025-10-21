@@ -63,7 +63,7 @@ export function PlanitSidebar({
       <SidebarHeader className="p-4 border-b border-sidebar-border">
         <div className="flex items-center gap-1 mb-4">
           <div className="w-6 h-6 bg-green-600 rounded flex items-center justify-center">
-            <span className="text-white text-xs font-medium">P</span>
+            <span className="text-white text-xl font-medium">P</span>
           </div>
           <h1 className="text-lg font-medium text-sidebar-foreground">LANIT</h1>
         </div>

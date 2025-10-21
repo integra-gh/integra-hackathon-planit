@@ -27,7 +27,6 @@ interface ChatContainerProps {
   onNewChat: () => void; // ✅ add this
 }
 
-
 // Mock AI responses for demonstration
 const mockResponses = [
   "I'd be happy to help you with that. Let me break this down for you...",
@@ -43,19 +42,35 @@ const mockResponses = [
 export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatContainerProps) {
   const [isTyping, setIsTyping] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
+    // Try to find the Radix viewport element
     if (scrollAreaRef.current) {
-      const scrollContainer = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]');
-      if (scrollContainer) {
-        scrollContainer.scrollTop = scrollContainer.scrollHeight;
+      const viewport = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]') as HTMLElement;
+      if (viewport) {
+        viewport.scrollTop = viewport.scrollHeight;
       }
     }
+    // Fallback: scroll the messages end ref into view
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
   useEffect(() => {
-    scrollToBottom();
-  }, [currentChat?.messages, isTyping]);
+    // Automatically scroll to bottom whenever messages change
+    const timer = setTimeout(() => {
+      scrollToBottom();
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [currentChat?.messages]);
+
+  useEffect(() => {
+    // Also scroll when typing indicator appears/disappears
+    const timer = setTimeout(() => {
+      scrollToBottom();
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [isTyping]);
 
   const handleSendMessage = async (messageText: string) => {
     if (!currentChat) {
@@ -101,7 +116,7 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
         });
         logIndex++;
       }
-    }, 5000);
+    }, 108000);
   
     try {
       const response = await fetchUrbanPlannerResponse(messageText, currentChat.id);
@@ -110,11 +125,13 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
       // Add assistant summary
       const summaryMessage: Message = {
         id: (Date.now() + 1).toString(),
-        text: response.final_text,
+        text: response.final_text ? response.final_text : "",
+        mapUrl: response.final_map_url ? response.final_map_url : "",
         isUser: false,
         timestamp: new Date(),
       };
-  
+      
+      /*
       // Add embedded interactive map
       const mapMessage: Message = {
         id: (Date.now() + 2).toString(),
@@ -123,13 +140,12 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
         timestamp: new Date(),
         mapUrl: response.final_map_url,
       };
-  
+      */
       const finalChat: Chat = {
         ...updatedChat,
-        messages: [...updatedChat.messages, summaryMessage, mapMessage],
+        messages: [...updatedChat.messages, summaryMessage],
         updatedAt: new Date(),
       };
-  
       onUpdateChat(finalChat);
     } catch (error) {
       clearInterval(logInterval);
@@ -162,25 +178,30 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
   }
 
   return (
-    <div className="flex flex-col h-full bg-background">
-      {/* Messages */}
-      <ScrollArea ref={scrollAreaRef} className="flex-1">
-        <div className="max-w-5xl mx-auto">
-        {currentChat.messages.map((message) => (
-          <ChatMessage
-            key={message.id}
-            message={message.text}
-            isUser={message.isUser}
-            timestamp={message.timestamp}
-            mapUrl={message.mapUrl} // ✅ pass it here
-          />
-        ))}
-          {isTyping && <TypingIndicator />}
-        </div>
-      </ScrollArea>
+    <div className="flex flex-col h-full bg-background overflow-hidden">
+      {/* Messages - ScrollArea with proper height */}
+      <div className="flex-1 overflow-hidden">
+        <ScrollArea ref={scrollAreaRef} className="h-full">
+          <div className="max-w-5xl mx-auto p-6">
+            <div>
+              {currentChat.messages.map((message) => (
+                <ChatMessage
+                  key={message.id}
+                  message={message.text}
+                  isUser={message.isUser}
+                  timestamp={message.timestamp}
+                  mapUrl={message.mapUrl}
+                />
+              ))}
+              {isTyping && <TypingIndicator />}
+              {/* Invisible element at the end to scroll to */}
+              <div ref={messagesEndRef} />
+            </div>
+          </div>
+        </ScrollArea>
+      </div>
 
-      {/* Input */}
-      <div className="flex-shrink-0 p-6 border-t border-border">
+      <div className="flex-shrink-0 p-4 border-t border-border bg-background">
         <div className="max-w-3xl mx-auto">
           <ChatInput onSendMessage={handleSendMessage} disabled={isTyping} />
         </div>

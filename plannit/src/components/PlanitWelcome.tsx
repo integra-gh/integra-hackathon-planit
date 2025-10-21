@@ -53,7 +53,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({ children, className, ...pro
   return (
     <button
       className={`w-full flex items-center justify-center h-12 px-4 py-2 text-base font-semibold rounded-lg shadow-md
-        bg-blue-500 text-white
+        bg-sidebar text-white
         hover:bg-blue-600 active:bg-blue-700
         transition-colors duration-200 ease-in-out
         disabled:bg-gray-400 disabled:shadow-none
@@ -96,7 +96,7 @@ const handleSubmit = async (e: React.FormEvent) => {
   return (
     <div className="flex h-svh min-h-svh antialiased">
       {/* Welcome Panel (Left Side - Desktop Only) */}
-      <div className="hidden md:flex md:w-1/2 lg:w-3/5 xl:w-2/3 bg-blue-500 p-12 relative items-center justify-center overflow-hidden">
+      <div className="hidden md:flex md:w-1/2 lg:w-3/5 xl:w-2/3 bg-green-600 p-12 relative items-center justify-center overflow-hidden">
         
         {/* Abstract Background Cityscape/Map Graphic */}
         <div className="absolute inset-0 bg-pattern-city opacity-20"></div>
