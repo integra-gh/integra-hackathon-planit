@@ -12,12 +12,18 @@ from utils.ac_mem import (
 from agents.base_map_gen import map_generator
 from agents.final_map_gen import final_map_output
 from agents.map_interpreter import interpret_map_output
+import boto3 
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
 client = MemoryClient(region_name="us-east-1")
 memory_name = "UrbanPlannerAgentMemory"
+
+session_bedrock = boto3.Session(
+    region_name='us-east-1',
+    profile_name="dev-cloud"
+)
 
 memory_id = create_ac_memory(memory_name=memory_name, client=client)
 
@@ -36,13 +42,14 @@ Always follow this workflow through out from 1-3
 
 # Create a Bedrock model with guardrail configuration
 bedrock_model = BedrockModel(
-    model_id="global.anthropic.claude-sonnet-4-20250514-v1:0",
+    model_id="us.anthropic.claude-sonnet-4-20250514-v1:0",
     guardrail_id="7wqcehj05f82",  # Your Bedrock guardrail ID
     guardrail_version="1",  # Guardrail version
     guardrail_trace="enabled",
-    region_name="us-east-1"  # Enable trace info for debugging
+    boto_session=session_bedrock
 )
 
+hooks = MemoryHookProvider(client, memory_id)
 
 def urban_planning_agent(query: str, session_id: str):
     actor_id = "urban_planner_actor"
@@ -51,7 +58,7 @@ def urban_planning_agent(query: str, session_id: str):
         system_prompt=MAIN_SYSTEM_PROMPT,
         callback_handler=None,
         tools=[map_generator, interpret_map_output, final_map_output],
-        hooks=[MemoryHookProvider(client, memory_id)],
+        hooks=[hooks],
         state={"actor_id": actor_id, "session_id": session_id},
         model=bedrock_model,
     )
