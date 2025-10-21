@@ -46,7 +46,7 @@ export function ChatMessage({ message, isUser, timestamp, mapUrl }: ChatMessageP
                   {/* Enhanced Expand button */}
                   <button
                     onClick={() => setIsMapExpanded(true)}
-                    className="absolute top-4 right-4 bg-sidebar hover:bg-sidebar-accent text-white rounded-xs shadow-2xl transition-all duration-200 hover:scale-110 backdrop-blur-sm z-10 flex items-center gap-2"
+                    className="absolute top-4 right-4 bg-sidebar-accent hover:bg-sidebar text-white rounded-xs shadow-2xl transition-all duration-200 hover:scale-110 backdrop-blur-sm z-10 flex items-center gap-2"
                     title="Expand to fullscreen"
                   >
                     <Maximize2 className="h-5 w-5" />
@@ -77,7 +77,7 @@ export function ChatMessage({ message, isUser, timestamp, mapUrl }: ChatMessageP
                 <h3 className="text-lg font-semibold text-foreground">Urban Plan Map</h3>
                 <button
                   onClick={() => setIsMapExpanded(false)}
-                  className="p-2 hover:bg-orange-500 rounded-lg transition-all duration-200 hover:scale-105 group"
+                  className="bg-sidebar rounded-lg transition-all duration-200 hover:scale-105 group"
                   title="Close"
                 >
                   <XCircle className="h-6 w-6 text-close-button-foreground transition-colors" />

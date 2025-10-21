@@ -1359,6 +1359,10 @@
   }
 
   .text-close-button-foreground {
+    color: var(--sidebar-accent);
+  }
+
+  .text-expand-button-foreground {
     color: var(--sidebar);
   }
 
