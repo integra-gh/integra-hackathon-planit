@@ -1,5 +1,6 @@
 import { Avatar, AvatarFallback } from "./ui/avatar";
 import { Bot, User } from "lucide-react";
+import { API_BASE_URL } from "../api/urbanPlanner"
 
 interface ChatMessageProps {
   message: string;
@@ -7,6 +8,8 @@ interface ChatMessageProps {
   timestamp: Date;
   mapUrl?: string; // ✅ added this
 }
+
+//export const API_BASE_URL = import.meta.env.VITE_API_URL
 
 export function ChatMessage({ message, isUser, timestamp, mapUrl }: ChatMessageProps) {
   return (
@@ -31,7 +34,7 @@ export function ChatMessage({ message, isUser, timestamp, mapUrl }: ChatMessageP
           {mapUrl ? (
             <div className="mt-4">
               <iframe
-                src={`http://localhost:8000/view-map?url=${encodeURIComponent(mapUrl)}`}
+                src={`${API_BASE_URL}/view-map?url=${encodeURIComponent(mapUrl)}`}
                 title="Urban Plan Map"
                 className="w-full h-full rounded-xl border border-gray-300 shadow-md"
                 sandbox="allow-same-origin allow-scripts allow-popups allow-downloads"
