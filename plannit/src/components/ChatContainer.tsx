@@ -116,7 +116,7 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
         });
         logIndex++;
       }
-    }, 5000);
+    }, 108000);
   
     try {
       const response = await fetchUrbanPlannerResponse(messageText, currentChat.id);
