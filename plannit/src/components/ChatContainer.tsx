@@ -110,11 +110,13 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
       // Add assistant summary
       const summaryMessage: Message = {
         id: (Date.now() + 1).toString(),
-        text: response.final_text,
+        text: response.final_text?response.final_text:"",
+        mapUrl: response.final_map_url?response.final_map_url:"",
         isUser: false,
         timestamp: new Date(),
       };
-  
+      
+      /*
       // Add embedded interactive map
       const mapMessage: Message = {
         id: (Date.now() + 2).toString(),
@@ -123,13 +125,12 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
         timestamp: new Date(),
         mapUrl: response.final_map_url,
       };
-  
+      */
       const finalChat: Chat = {
         ...updatedChat,
-        messages: [...updatedChat.messages, summaryMessage, mapMessage],
+        messages: [...updatedChat.messages, summaryMessage],
         updatedAt: new Date(),
       };
-  
       onUpdateChat(finalChat);
     } catch (error) {
       clearInterval(logInterval);

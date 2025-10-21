@@ -9,14 +9,13 @@ interface ChatMessageProps {
   mapUrl?: string; // ✅ added this
 }
 
-//export const API_BASE_URL = import.meta.env.VITE_API_URL
 
 export function ChatMessage({ message, isUser, timestamp, mapUrl }: ChatMessageProps) {
   return (
     <div className={`px-6 py-6 ${isUser ? "bg-background" : "bg-muted/30"}`}>
       <div className="flex gap-4 max-w-none">
         <Avatar className="h-8 w-8 flex-shrink-0">
-          <AvatarFallback className={isUser ? "bg-blue-500 text-white" : "bg-green-600 text-white"}>
+          <AvatarFallback className={isUser ? "bg-sidebar text-white" : "bg-green-600 text-white"}>
             {isUser ? <User className="h-4 w-4" /> : "P"}
           </AvatarFallback>
         </Avatar>
@@ -44,11 +43,11 @@ export function ChatMessage({ message, isUser, timestamp, mapUrl }: ChatMessageP
                 🌍 Interactive urban plan visualization (generated dynamically)
               </p>
             </div>
-          ) : (
+          ) : (<></>)}
             <div className="text-foreground whitespace-pre-wrap break-words leading-relaxed">
               {message}
             </div>
-          )}
+          
         </div>
       </div>
     </div>
