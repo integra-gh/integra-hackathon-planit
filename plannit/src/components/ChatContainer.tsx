@@ -165,7 +165,7 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
     <div className="flex flex-col h-full bg-background">
       {/* Messages */}
       <ScrollArea ref={scrollAreaRef} className="flex-1">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-5xl mx-auto">
         {currentChat.messages.map((message) => (
           <ChatMessage
             key={message.id}
