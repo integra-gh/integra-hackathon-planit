@@ -104,9 +104,11 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
     let logIndex = 0;
     const logUpdate =() =>{
       if (logIndex < loadingLogs.length) {
+        const cumulativeLogs = loadingLogs.slice(0, logIndex + 1);
+        const combinedLogText = cumulativeLogs.join('\n');
         const logMsg: Message = {
           id: (Date.now() + logIndex).toString(),
-          text: loadingLogs[logIndex],
+          text: combinedLogText,
           isUser: false,
           timestamp: new Date(),
         };
@@ -135,7 +137,7 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
     }, 108000);
     */
     logUpdate();
-    const logInterval = setInterval(logUpdate, 108000);
+    const logInterval = setInterval(logUpdate, 70000);
     try {
       const response = await fetchUrbanPlannerResponse(messageText, currentChat.id);
       clearInterval(logInterval);
