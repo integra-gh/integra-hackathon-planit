@@ -102,6 +102,24 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
     ];
   
     let logIndex = 0;
+    const logUpdate =() =>{
+      if (logIndex < loadingLogs.length) {
+        const cumulativeLogs = loadingLogs.slice(0, logIndex + 1);
+        const combinedLogText = cumulativeLogs.join('\n');
+        const logMsg: Message = {
+          id: (Date.now() + logIndex).toString(),
+          text: combinedLogText,
+          isUser: false,
+          timestamp: new Date(),
+        };
+        onUpdateChat({
+          ...updatedChat,
+          messages: [...updatedChat.messages, logMsg],
+        });
+        logIndex++;
+      }
+    }
+    /*
     const logInterval = setInterval(() => {
       if (logIndex < loadingLogs.length) {
         const logMsg: Message = {
@@ -117,7 +135,9 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
         logIndex++;
       }
     }, 108000);
-  
+    */
+    logUpdate();
+    const logInterval = setInterval(logUpdate, 70000);
     try {
       const response = await fetchUrbanPlannerResponse(messageText, currentChat.id);
       clearInterval(logInterval);
@@ -193,7 +213,7 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
                   mapUrl={message.mapUrl}
                 />
               ))}
-              {isTyping && <TypingIndicator />}
+              {/* isTyping && <TypingIndicator />*/}
               {/* Invisible element at the end to scroll to */}
               <div ref={messagesEndRef} />
             </div>
