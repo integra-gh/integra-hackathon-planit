@@ -213,7 +213,7 @@ export function ChatContainer({ currentChat, onUpdateChat, onNewChat }: ChatCont
                   mapUrl={message.mapUrl}
                 />
               ))}
-              {isTyping && <TypingIndicator />}
+              {/* isTyping && <TypingIndicator />*/}
               {/* Invisible element at the end to scroll to */}
               <div ref={messagesEndRef} />
             </div>
